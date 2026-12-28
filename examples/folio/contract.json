@@ -1,0 +1,150 @@
+{
+  "allowed_fonts": [
+    "Microsoft YaHei",
+    "微软雅黑"
+  ],
+  "size_step_pt": 2,
+  "default_tracking": true,
+  "roles": {
+    "header": {
+      "size_pt": 12.0,
+      "bold": true,
+      "color": "283CCF"
+    },
+    "page-number": {
+      "size_pt": 12.0,
+      "bold": false,
+      "color": "536273"
+    },
+    "title": {
+      "size_pt": 50.0,
+      "bold": true,
+      "color": "192239"
+    },
+    "subtitle": {
+      "size_pt": 22.0,
+      "bold": true,
+      "color": "283CCF"
+    },
+    "body": {
+      "size_pt": 18.0,
+      "bold": false,
+      "color": "536273"
+    },
+    "footer": {
+      "size_pt": 12.0,
+      "bold": false,
+      "color": "536273"
+    }
+  },
+  "objects": [
+    {
+      "slide": 1,
+      "id": 2,
+      "role": "header",
+      "expected_text": "FOLIO    /    WEEKEND BOOK FAIR"
+    },
+    {
+      "slide": 1,
+      "id": 3,
+      "role": "page-number",
+      "expected_text": "01  /  03"
+    },
+    {
+      "slide": 1,
+      "id": 4,
+      "role": "title",
+      "expected_text": "折页书市"
+    },
+    {
+      "slide": 1,
+      "id": 5,
+      "role": "subtitle",
+      "expected_text": "让旧书，再见新朋友。"
+    },
+    {
+      "slide": 1,
+      "id": 6,
+      "role": "body",
+      "expected_text": "带一本旧书来，在摊位交换一本新故事。"
+    },
+    {
+      "slide": 1,
+      "id": 7,
+      "role": "footer",
+      "expected_text": "周末独立出版计划"
+    },
+    {
+      "slide": 2,
+      "id": 2,
+      "role": "header",
+      "expected_text": "FOLIO    /    WEEKEND BOOK FAIR"
+    },
+    {
+      "slide": 2,
+      "id": 3,
+      "role": "page-number",
+      "expected_text": "02  /  03"
+    },
+    {
+      "slide": 2,
+      "id": 4,
+      "role": "title",
+      "expected_text": "一本书的周末"
+    },
+    {
+      "slide": 2,
+      "id": 5,
+      "role": "subtitle",
+      "expected_text": "从交换到分享。"
+    },
+    {
+      "slide": 2,
+      "id": 6,
+      "role": "body",
+      "expected_text": "每一份书单都来自读者推荐。把喜欢的段落，留给下一位路过的人。"
+    },
+    {
+      "slide": 2,
+      "id": 7,
+      "role": "footer",
+      "expected_text": "周末独立出版计划"
+    },
+    {
+      "slide": 3,
+      "id": 2,
+      "role": "header",
+      "expected_text": "FOLIO    /    WEEKEND BOOK FAIR"
+    },
+    {
+      "slide": 3,
+      "id": 3,
+      "role": "page-number",
+      "expected_text": "03  /  03"
+    },
+    {
+      "slide": 3,
+      "id": 4,
+      "role": "title",
+      "expected_text": "下一站，再见"
+    },
+    {
+      "slide": 3,
+      "id": 5,
+      "role": "subtitle",
+      "expected_text": "留下下一次的约定。"
+    },
+    {
+      "slide": 3,
+      "id": 6,
+      "role": "body",
+      "expected_text": "在书里夹一张便签，写下你的推荐。下次见面时，交换彼此读到的故事。"
+    },
+    {
+      "slide": 3,
+      "id": 7,
+      "role": "footer",
+      "expected_text": "周末独立出版计划"
+    }
+  ]
+}

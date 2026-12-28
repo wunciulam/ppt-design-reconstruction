@@ -12,6 +12,30 @@
 4. 自动审查结构、字体、字号、字距及已标注的源文本。
 5. 逐页渲染、整份检查，并实际测试内容替换和媒体。
 
+## 真实可编辑效果（原创教学示例）
+
+以下是虚构「折页书市」的演示案例：前一版正文被切成三个文本框，后一版统一层级并合成自然段，书册作为独立高质量素材保留。第三张图展示补充一句后的排版效果；本示例不包含实际公司资料。
+
+| 初次还原 | 按设计体系重建 |
+|---|---|
+| ![碎文本框](examples/folio/before.png) | ![整段可编辑](examples/folio/after.png) |
+
+**增加一句后仍保持原生文本：**
+
+![补充内容后的排版](examples/folio/after-edit.png)
+
+- [下载碎文本框示例](examples/folio/before.pptx)
+- [下载三页原生可编辑示例](examples/folio/editable.pptx)
+- [查看配套设计契约](examples/folio/contract.json)
+
+在仓库目录实际运行示例：
+
+```bash
+python3 scripts/audit_pptx.py examples/folio/editable.pptx --contract examples/folio/contract.json --report audit.json
+```
+
+示例已完成结构检查：3 页、18 个文字对象、0 项明确违例。未显式写入字间距的地方会标记为继承/默认样式待核实，不把未验证项当成通过。实际 Keynote 中已测试选中正文并输入更长内容自然换行。
+
 ## 安装与使用
 
 适用于支持 Agent Skills 的工具。以 Codex 为例，在终端运行：
