@@ -6,7 +6,7 @@
 
 一次真实的 PPT 还原工作反复遇到这些问题：段落被切成多个文本框、字号和粗细各不相同，文字拥挤、同类标题位置不统一，复杂阴影与样机失真。最后把修正过程沉淀成一套可重复执行的工作流：
 
-1. 读完整份稿，建立全局字体、角色、对齐与间距规范。
+1. 读完整份稿，建立全局字体、角色、对齐与间距规范。提取主色、辅色和强调色，写入 PowerPoint 原生主题色。
 2. 先做代表页试还原，后批量重建。
 3. 自然段单文本框，简单图形原生化，复杂视觉保留独立高质量素材。
 4. 自动审查结构、字体、字号、字距及已标注的源文本。
@@ -24,9 +24,11 @@
 
 ![补充内容后的排版](examples/folio/after-edit.png)
 
+- [下载单图输入 PPT](examples/folio/image-input.pptx)
 - [下载碎文本框示例](examples/folio/before.pptx)
 - [下载三页原生可编辑示例](examples/folio/editable.pptx)
 - [查看配套设计契约](examples/folio/contract.json)
+- [查看主辅色、取色依据及主题槽](examples/folio/palette.json)
 
 在仓库目录实际运行示例：
 
@@ -34,7 +36,7 @@
 python3 scripts/audit_pptx.py examples/folio/editable.pptx --contract examples/folio/contract.json --report audit.json
 ```
 
-示例已完成结构检查：3 页、18 个文字对象、0 项明确违例。未显式写入字间距的地方会标记为继承/默认样式待核实，不把未验证项当成通过。实际 Keynote 中已测试选中正文并输入更长内容自然换行。
+示例已完成结构检查：3 页、18 个文字对象、0 项违例或警告。实际 Keynote 中已测试选中正文并输入更长内容自然换行；主辅色已写入原生主题且关联文字与背景色，主题化前后第 1 页原生渲染一致。
 
 ## 安装与使用
 
@@ -61,6 +63,8 @@ python3 scripts/audit_pptx.py ./output.pptx --contract examples/contract.json --
 - [Skill 入口](SKILL.md)
 - [设计规范与验收](references/design-contract.md)
 - [结构审查脚本](scripts/audit_pptx.py)
+- [色彩体系提取与主题色配置](references/color-system.md)
+- [PowerPoint 主题色配置脚本](scripts/theme_palette.py)
 
 **边界：** 这不是一键 OCR 转 PPT 软件；实际重建需要具备输入理解、PPTX 创建和渲染能力的 Agent。脚本不能代替视觉判断、真实编辑与渲染测试。真实 UI、复杂光效和 3D 插画可能保留为独立可替换图片；文字与可合理重建的图形应保持原生可编辑。
 

@@ -31,6 +31,54 @@ def slide_parts(z):
         target = mapping[el.attrib[q("r","id")]]
         yield target.lstrip("/") if target.startswith("/") else posixpath.normpath(posixpath.join("ppt", target))
 
+def related_part(z, part, kind):
+    path = posixpath.join(posixpath.dirname(part), "_rels", posixpath.basename(part)+".rels")
+    if path not in z.namelist():
+        return None
+    for rel in xml(z,path):
+        if rel.get("Type","").endswith("/"+kind) and rel.get("TargetMode")!="External":
+            target=rel.get("Target","")
+            return target.lstrip("/") if target.startswith("/") else posixpath.normpath(posixpath.join(posixpath.dirname(part),target))
+    return None
+
+def slide_palette(z, slide):
+    """Resolve common slide->layout->master->theme color references conservatively."""
+    layout=related_part(z,slide,"slideLayout")
+    master=related_part(z,layout,"slideMaster") if layout else None
+    theme=related_part(z,master,"theme") if master else None
+    if not theme or theme not in z.namelist():
+        return {}
+    schemes=xml(z,theme).findall(".//a:clrScheme",NS)
+    if not schemes:
+        return {}
+    scheme=schemes[0]
+    # Theme overrides are intentionally unresolved here.
+    if any(related_part(z,p,"themeOverride") for p in (slide,layout,master) if p):
+        return {}
+    palette={}
+    for slot in scheme:
+        direct=slot.find("a:srgbClr",NS)
+        system=slot.find("a:sysClr",NS)
+        color=direct.get("val") if direct is not None and len(direct)==0 else system.get("lastClr") if system is not None else None
+        if color:
+            palette[slot.tag.rsplit("}",1)[-1]]=color.upper()
+    mapping={}
+    if master and master in z.namelist():
+        cm=xml(z,master).find("p:clrMap",NS)
+        if cm is not None:
+            mapping.update(cm.attrib)
+    master_map=dict(mapping)
+    for part in (layout,slide):
+        if part and part in z.namelist():
+            ovr=xml(z,part).find("p:clrMapOvr",NS)
+            if ovr is not None:
+                direct=ovr.find("a:overrideClrMapping",NS)
+                if direct is not None:
+                    mapping.update(direct.attrib)
+                elif ovr.find("a:masterClrMapping",NS) is not None:
+                    mapping=master_map.copy()
+    return {**palette,**{k:palette[v] for k,v in mapping.items() if v in palette}}
+
 def first_defined(nodes, key):
     for n in nodes:
         if n is not None and key in n.attrib:
@@ -46,7 +94,7 @@ def attr_bool(s):
         return False
     return None
 
-def read_style(run, default, body):
+def read_style(run, default, body, palette):
     candidates = [run, default, body]
     attrs = {k:first_defined(candidates,k) for k in ("sz","b","spc")}
     fonts = {}
@@ -66,6 +114,11 @@ def read_style(run, default, body):
             if len(sc) == 0:
                 color = sc.get("val","").upper()
             break
+        scheme = n.find("a:solidFill/a:schemeClr",NS)
+        if scheme is not None:
+            if len(scheme)==0:
+                color=palette.get(scheme.get("val"))
+            break
         if any(n.find("a:"+t,NS) is not None for t in
                ("solidFill","gradFill","noFill","pattFill","blipFill","grpFill")):
             break
@@ -81,6 +134,7 @@ def extract(z):
     slides = list(slide_parts(z))
     for slide_num,part in enumerate(slides,1):
         root = xml(z,part)
+        palette=slide_palette(z,part)
         for shape in root.iter(q("p","sp")):
             info = shape.find("p:nvSpPr/p:cNvPr",NS)
             body = shape.find("p:txBody",NS)
@@ -102,7 +156,7 @@ def extract(z):
                     if not text.strip():
                         continue
                     run = node.find("a:rPr",NS)
-                    runs.append({"text":text,**read_style(run,default,body_default)})
+                    runs.append({"text":text,**read_style(run,default,body_default,palette)})
                 paragraphs.append("".join(pieces))
             text = "\n".join(paragraphs)
             if text.strip():
@@ -196,7 +250,7 @@ def audit(pptx,contract):
             "errors":sum(i["level"]=="error" for i in issues),
             "warnings":sum(i["level"]=="warning" for i in issues),
             "issues":issues,"shapes":shapes,
-            "limits":"Explicit text shape properties only; table cells, grouped semantic roles, inherited theme styles, rendered layout and edit behavior require additional review."}
+            "limits":"Explicit text shape properties and common theme color references only; table cells, grouped semantic roles, complex inheritance, rendered layout and edit behavior require additional review."}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

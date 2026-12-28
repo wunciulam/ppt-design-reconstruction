@@ -16,6 +16,7 @@ A successful reconstruction is usable as a slide, not just recognizable as an im
 - Define a small reusable typography system by semantic role (page title, subtitle, section heading, sequence, body, caption, key metric, unit); consistent size, weight, color and baseline for equivalent roles. Use visual hierarchy via size, weight and light/dark contrast, not random per-box adjustments.
 - Define grid, margins, group spacing, line spacing, alignment and recurring layout positions. Distinguish related groups through proximity, spacing and meaningful visual contrast instead of adding gratuitous divider lines.
 - Record this contract and an object-role manifest for the deck. See [references/design-contract.md](references/design-contract.md). Preserve intentional variations (e.g., cover title), but document them.
+- Extract and classify recurring source colors (primary brand, secondary, accents, backgrounds, text hierarchy, and semantic/chart colors) across source images. Use the approved palette as native PowerPoint theme colors, not just disconnected RGB values. Follow [references/color-system.md](references/color-system.md) to sample, map, install, and verify the 12 theme slots.
 - Reconstruct representative slides and render them against source. Resolve layout and typography mismatches before repeating the method across the deck.
 
 ## 3. Reconstruct semantic objects
@@ -25,6 +26,7 @@ A successful reconstruction is usable as a slide, not just recognizable as an im
 - Respect relative sizes, natural alignment, clear space and image proportions. Use clean transparent edges and avoid duplicated objects, mismatched shadows or arbitrary reconstruction of unclear assets.
 
 ## 4. Verify the whole deck, not only corrected examples
+- Reopen the editable output and check its native theme palette. Select a color from the editor theme picker on a test shape or text box. If only structural verification is possible, disclose it. Compare rendering after theme mapping so the original visual is not altered.
 - Render every slide at presentation scale; compare to sources side by side and inspect a montage for role consistency; zoom into complex assets. Check every text box for clipping/overlap, every image for quality, and each page for visual grouping and reading order.
 - Run the read-only structural audit, from the skill directory:
   `python3 scripts/audit_pptx.py output.pptx --contract contract.json --report audit.json`
