@@ -1,0 +1,13 @@
+{
+  "allowed_fonts": ["Microsoft YaHei", "微软雅黑"],
+  "size_step_pt": 2,
+  "default_tracking": true,
+  "roles": {
+    "title": {"size_pt": 28, "bold": true, "color": "102547"},
+    "body": {"size_pt": 14, "bold": false, "color": "394C65"}
+  },
+  "objects": [
+    {"slide": 1, "id": 2, "role": "title", "expected_text": "示例标题"},
+    {"slide": 1, "id": 3, "role": "body", "expected_text": "完整的一段话"}
+  ]
+}
